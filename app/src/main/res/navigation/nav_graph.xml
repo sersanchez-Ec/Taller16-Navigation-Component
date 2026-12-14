@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/clientesFragment">
+
+    <!-- Pantalla de Clientes -->
+    <fragment
+        android:id="@+id/clientesFragment"
+        android:name="com.istg.edu.ec.holaistg.ClientesFragment"
+        android:label="@string/clientes" />
+
+    <!-- Pantalla de Proveedores -->
+    <fragment
+        android:id="@+id/proveedoresFragment"
+        android:name="com.istg.edu.ec.holaistg.ProveedoresFragment"
+        android:label="@string/proveedores" />
+
+    <!-- Pantalla de Productos -->
+    <fragment
+        android:id="@+id/productosFragment"
+        android:name="com.istg.edu.ec.holaistg.ProductosFragment"
+        android:label="@string/productos">
+
+        <action
+            android:id="@+id/action_productosFragment_to_detalleFragment"
+            app:destination="@id/detalleFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleFragment"
+        android:name="com.istg.edu.ec.holaistg.DetalleFragment"
+        android:label="Detalle">
+
+        <argument
+            android:name="nombreProducto"
+            app:argType="string" />
+
+    </fragment>
+</navigation>
